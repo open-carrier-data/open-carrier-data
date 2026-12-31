@@ -1,12 +1,41 @@
 # Open Carrier Data
 
-> **Paused, data frozen (2026-11-17).** The automatic imports and publishes are switched off. The data on `main` stays as it is and is not updated: its `stale_after` date (2027-01-10 for most of it) still applies, and after it the data counts as too old to ship. A test on the maintainer's phone found that its own SIM worked the same with Android's built-in carrier settings, so the large database is not being kept up. Use the data only if you check it yourself. The tools and history stay here, and the pipeline can be switched on again.
+> **Closed on 2026-12-31. This repository is an archive. Do not ship this data.** Nothing here is updated or supported any more. The last data state is commit [`889e1cc31`](https://github.com/open-carrier-data/open-carrier-data/commit/889e1cc31) of 2026-11-17. Everything stays readable and free to take under the terms in [DATA-LICENSE.md](DATA-LICENSE.md).
 
-Open Carrier Data is a public database of mobile carrier settings. It stores neutral JSON carrier profiles in `carriers/open/` and turns them into Android APN and CarrierConfig files under `generated/`. It exists for ROM builders, carrier configuration apps, eSIM tools, and build systems. They can ship APN, MMS, IMS, RCS, and eSIM data locally instead of maintaining the same fixes alone. Phones read the packaged files at runtime. Nothing in this project is a network service.
+## Why it is closed
+
+- No ROM, app or tool outside the project is known to use the data.
+- LineageOS now builds its APN list from Google's Pixel settings. For 279 of 292 European network codes in both lists, the first internet APN is the same as here (compared on 2026-12-31).
+- On the maintainer's phone, everyday calls, SMS and mobile data worked without this data. That was one phone, one SIM and one place.
+
+## Known faults in the last data state
+
+These rows stay as they are, because the data is no longer changed:
+
+- 36 rows of `generated/android/apns-conf.xml` are named for emergency use but do not have the type `emergency`: 35 have `ims`, and one on 206-08 has `default`.
+- Some rows belong to another company and have no SIM filter. Known cases: 1&1 Germany on 208-01, Pelephone on 204-04 and Svea Billing on 240-01.
+- `generated/android/carrier-config-list.xml` was never reviewed for its emergency, TTY, RTT, WPS and `iwlan.*` keys.
+- No value was verified on a phone, and no value was tested for emergency calls.
+- The check dates run out on 2027-01-10 (`stale_after`).
+
+There can be more. Outside Europe the first internet APN differs more often from Google's list, and nobody checked which one is right.
+
+## Where to look instead
+
+- [LineageOS `android_vendor_apn`](https://github.com/LineageOS/android_vendor_apn): the APN list LineageOS builds ship.
+- [carrier-explode datasets](https://carrierexplode.com/wiki/datasets): settings from iPhone, Pixel and Galaxy firmware, as a CC0 download.
+
+If you want to use a part of this project, open an issue in [ocd-android](https://github.com/open-carrier-data/ocd-android/issues). This repository no longer takes issues or pull requests.
+
+**The rest of this page describes the project as it was built.** Where it speaks of publishes, checks or reports, it means the time before 2026-11-17.
+
+## What it was
+
+Open Carrier Data was a public database of mobile carrier settings. It stores neutral JSON carrier profiles in `carriers/open/` and turns them into Android APN and CarrierConfig files under `generated/`. It was meant for ROM builders, carrier configuration apps, eSIM tools, and build systems. Phones read the packaged files at runtime. Nothing in this project is a network service.
 
 ## Get the data
 
-You can get the data in three ways. Each one takes the latest publish on `main`, the one channel: it changes several times a day, with no waiting period. For a fixed snapshot, pin a commit. [The channel and support](#the-channel-and-support) below says what is supported.
+The files stay here for reading and comparing. For a fixed state, use commit [`889e1cc31`](https://github.com/open-carrier-data/open-carrier-data/commit/889e1cc31).
 
 To take everything, including tools and schemas, clone the public repo:
 
@@ -14,38 +43,17 @@ To take everything, including tools and schemas, clone the public repo:
 git clone https://github.com/open-carrier-data/open-carrier-data.git
 ```
 
-To read the latest publish on `main` without a checkout, download the raw index:
+To read the last publish without a checkout, download the raw index:
 
 ```bash
 curl -sL https://raw.githubusercontent.com/open-carrier-data/open-carrier-data/main/generated/index.json | head -c 200
 ```
 
-To ship the APN list in a build, copy the one file Android reads:
+Do not copy `generated/android/apns-conf.xml` or `carrier-config-list.xml` into a build. See the known faults above.
 
-```bash
-cp generated/android/apns-conf.xml /path/to/your/build/vendor/apn/open-carrier-data/apns-conf.xml
-```
+## Support
 
-[docs/consume.md](docs/consume.md) shows the `Android.bp` switch that installs it and what `carrier-config-list.xml` overrides. Pin one commit whose `validate` check passed, and record the file's SHA-256 and the `data_digest` in its header.
-
-Read [docs/consume.md](docs/consume.md) before you ship the XML. The checked-in APN XML targets database version 8. `carrier-config-list.xml` is not for ROM application until the per-key review of its emergency, TTY, RTT, WPS and `iwlan.*` keys has run.
-
-## The channel and support
-
-`main` is the one channel: every publish lands there, several times a day, and a commit SHA is the pin. There are no monthly releases, and **`main` has no waiting period**: a commit that passes the automatic checks reaches consumers at once. If you do not verify on a phone, pin a commit, run the phone guard and the F5 walk from your old pin to your new pin, and read [docs/changelog.md](docs/changelog.md) before you move. Values are configured, not verified, and OCD says nothing about emergency calls. [docs/releases.md](docs/releases.md) describes the channel, the tiers and what OCD never guarantees.
-
-[`data-2026.10`](https://github.com/open-carrier-data/open-carrier-data/releases/tag/data-2026.10) was the last release. Its tag and files stay. No `data-2026.11` will come. If you use it, move to a validated `main` commit, or back to your ROM's own list by its `stale_after`, 2027-01-10.
-
-The tiers, in short:
-
-| File | Tier |
-| --- | --- |
-| `generated/android/apns-conf.xml` | supported for ROMs. It carries the review of its emergency APN rows. The boot check passed once, on one file, one SIM network and one phone; it says nothing about later commits or other networks ([docs/releases.md](docs/releases.md#the-s20-boot-check-of-apns-confxml)) |
-| `generated/android/lookup.json`, `generated/android/metadata.json`, `generated/devices/carrier-variants.json` | supported for apps and tools; the device records as information, never an export |
-| `generated/android/carrier-config-list.xml` | not for ROM application: its safety keys are unreviewed, as its own header says, until the per-key review has run |
-| everything else under `carriers/` and `generated/` | reference: for the resolver and for reviewers |
-| `generated/ocd-dataset/`, `generated/devices/device-records.json` | the OCD dataset, which OcdCarrierSettings serves as a ROM's carrier data on every ROM whose builder chooses it, baked at a validated `main` commit and kept current by the ROM's own build of the OCD Android app (rule rounds 30 and 31, [docs/rom-builders.md](docs/rom-builders.md), [docs/ocd-dataset.md](docs/ocd-dataset.md)). The records are the owner's measured results, served only in their exact cell, with a 90-day expiry, and, until round 31's S20 build has passed, the S20's device fixes |
-| `observed/` | never supported: unverified phone reports from the OCD Android app ([community/README.md](community/README.md)) |
+Nothing is supported. Until 2026-11-17 some files had a support tier for ROMs or apps ([docs/releases.md](docs/releases.md)). Those tiers ended with the project. The release [`data-2026.10`](https://github.com/open-carrier-data/open-carrier-data/releases/tag/data-2026.10) stays available, but do not ship it either.
 
 ## Resolve one SIM
 
@@ -90,7 +98,7 @@ Profiles come back in generic-to-specific order. Apply each one as an overlay on
 
 ## Status
 
-The data republishes whenever a source changes, so this page gives no counts. These commands print the current ones, run from the repo root:
+These commands print the counts of the last data state, run from the repo root:
 
 ```bash
 ls carriers/open | wc -l    # carrier profiles
@@ -140,11 +148,11 @@ source families -> candidate observations -> the sanitizer -> carrier profiles -
 
 ## How to contribute
 
-[CONTRIBUTING.md](CONTRIBUTING.md) explains the four issue forms under [.github/ISSUE_TEMPLATE/](.github/ISSUE_TEMPLATE/) and the pull request path for tools and docs. A correction reaches stable data through a maintained source, or a maintainer changes an importer, mapping or source with the evidence in the pull request. A field report never changes a published value by itself. It starts a review of the source or importer behind the value, and a fix reaches the data through that source or importer. There are no per-carrier overrides. A test report from the OCD Android app goes in the `OCD Android report` form and is recorded under `observed/`, marked unverified, apart from the data ([community/README.md](community/README.md)).
+The project is closed and takes no reports or changes. [CONTRIBUTING.md](CONTRIBUTING.md) stays as a record of how it worked.
 
 ## Privacy
 
-[docs/privacy.md](docs/privacy.md) covers OCD Android's weekly report, which leaves a phone only after its owner's yes. Sending is closed today.
+[docs/privacy.md](docs/privacy.md) covers OCD Android's weekly report, which leaves a phone only after its owner's yes. Sending is closed.
 
 ## License
 

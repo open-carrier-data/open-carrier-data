@@ -1,5 +1,7 @@
 # How the data is built
 
+> **Closed on 2026-12-31.** The project has ended and nothing here is updated or supported. Do not ship this data. This page describes how it worked before. See the [README](../README.md).
+
 This page explains where a carrier profile comes from and why it looks the way it does. It is not a command reference. For commands, read [consume.md](consume.md).
 
 ## The pipeline in one picture

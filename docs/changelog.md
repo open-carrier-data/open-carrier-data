@@ -1,5 +1,7 @@
 # Changelog
 
+> **Closed on 2026-12-31.** The project has ended and nothing here is updated or supported. Do not ship this data. This page describes how it worked before. See the [README](../README.md).
+
 This page is written by hand. It has one entry per `schema_version` bump or meaning change, and one bad-data entry whenever a published commit is found harmful (rule round 46). A meaning change includes a change of the APN database version and a removed header line in a generated file. Read it before you move a pin ([releases.md](releases.md)).
 
 For what changed in the data itself, read the publish pull requests, `tools/check_phone_guard.py`, `tools/diff_apns_conf.py` and `tools/diff_carrier_config.py` between any two commits.

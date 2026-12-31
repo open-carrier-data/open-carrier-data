@@ -1,5 +1,7 @@
 # Generated files
 
+> **Closed on 2026-12-31.** The project has ended and nothing here is updated or supported. Do not ship this data. This page describes how it worked before. See the [README](../README.md).
+
 The Android files under `generated/android/` are produced from the carrier profiles in `carriers/open/`. The evidence index and the device catalog are published from the private repo. Never edit the data files here by hand; these README files are documentation.
 
 | Path | Meaning |
@@ -16,4 +18,4 @@ The Android files come from `python3 tools/generate_android_outputs.py carriers 
 
 Phones read these files after a ROM, app, or build has packaged them. Nothing here is served at runtime.
 
-These files on `main` are the one channel: each publish replaces them, several times a day, with no waiting period. [docs/releases.md](../docs/releases.md) describes the channel. The tiers: `android/apns-conf.xml` supported for ROMs; `android/lookup.json`, `android/metadata.json` and `devices/carrier-variants.json` supported for apps and tools, the device records as information only; `android/carrier-config-list.xml` not for ROM application until the per-key review of its safety keys has run; `index.json`, `evidence-index.json` and the other files under `devices/` reference files for the resolver and for reviewers.
+These files on `main` are the one channel: each publish replaces them, several times a day, with no waiting period. [docs/releases.md](../docs/releases.md) describes the channel. The tiers: `android/apns-conf.xml` not supported, do not ship (until 2026-11-17: supported for ROMs); `android/lookup.json`, `android/metadata.json` and `devices/carrier-variants.json` supported for apps and tools, the device records as information only; `android/carrier-config-list.xml` not for ROM application until the per-key review of its safety keys has run; `index.json`, `evidence-index.json` and the other files under `devices/` reference files for the resolver and for reviewers.

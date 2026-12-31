@@ -1,10 +1,12 @@
 # Android files
 
+> **Closed on 2026-12-31.** The project has ended and nothing here is updated or supported. Do not ship this data. This page describes how it worked before. See the [README](../../README.md).
+
 These files are generated from the carrier profiles by `tools/generate_android_outputs.py`. The checked-in set targets APN database version 8.
 
 | File | Meaning | Tier |
 | --- | --- | --- |
-| `apns-conf.xml` | Android APN XML, `version="8"`, each network and MVNO selector's rows ranked by the sources behind them, current vendors' values first, and the attach type `ia` only on rows a current vendor backs where one gives the attach APN | supported for ROMs. The boot check passed once, on one file, one SIM network and one phone; it says nothing about later commits or other networks ([docs/releases.md](../../docs/releases.md#the-s20-boot-check-of-apns-confxml)) |
+| `apns-conf.xml` | Android APN XML, `version="8"`, each network and MVNO selector's rows ranked by the sources behind them, current vendors' values first, and the attach type `ia` only on rows a current vendor backs where one gives the attach APN | not supported, do not ship (until 2026-11-17: supported for ROMs). The boot check passed once, on one file, one SIM network and one phone; it says nothing about later commits or other networks ([docs/releases.md](../../docs/releases.md#the-s20-boot-check-of-apns-confxml)) |
 | `carrier-config-list.xml` | CarrierConfig XML in Android's `vendor.xml` format, blocks in generic-to-specific order | **not for ROM application: its safety keys are unreviewed.** It stays so until the per-key review of its emergency, TTY, RTT, WPS and `iwlan.*` keys has run. Its own header says this too. Do not copy it into a build with the rest of this folder |
 | `lookup.json` | every profile with `match`, `capabilities`, `specificity`, counts, its freshness window and the month of its newest upstream entry | supported for apps and tools |
 | `metadata.json` | target version, output counts, the profile IDs left out of each XML, the APN rows LineageOS's schema rejects, the rows that lost `ia`, the data digest, the relay flag `relay_open` and the freshness window | supported for apps and tools |

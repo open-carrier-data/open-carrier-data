@@ -1,5 +1,7 @@
 # The OCD dataset
 
+> **Closed on 2026-12-31.** The project has ended and nothing here is updated or supported. Do not ship this data. This page describes how it worked before. See the [README](../README.md).
+
 Rule round 30 (2026-10-25) replaced Google's carrier data on the owner's ROM with OCD's own dataset. Rule round 31 (2026-10-28) opens it to every ROM whose builder chooses it, once the build meets the ship minimum SM1 to SM11 ([rom-builders.md](rom-builders.md)), keys records by cell, and publishes the F5 and group A reads with each commit. OcdCarrierSettings reads the dataset, the ROM's own build of the OCD Android app pulls it from validated `main` pinned per commit, and the ROM pin step bakes it into the build as the last resort. A ROM bakes it at a validated `main` commit. Today the owner's S20 is the only ROM that ships it.
 
 `tools/ocd_dataset.py` writes and checks it from one checkout of `main`. The private publisher writes the Google lane first, then runs it on every publish. `validate` checks every file on every pull request.

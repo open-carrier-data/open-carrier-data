@@ -2,7 +2,7 @@
 
 This page covers the one automatic send of OCD Android: the weekly report a phone sends after its owner said yes. Nothing is sent without that yes.
 
-> **Status on 2026-11-05: sending is open.** The relay is deployed and `relay_open` in `community/relay.json` is true. A phone sends only after its person said yes, and setting the flag to false stops it.
+> **Sending is closed since 2026-12-31.** The project has ended. `relay_open` in `community/relay.json` is false, and the page below stays as a record of how the report worked.
 
 ## Who is responsible
 

@@ -1,5 +1,7 @@
 # Compatibility
 
+> **Closed on 2026-12-31.** The project has ended and nothing here is updated or supported. Do not ship this data. This page describes how it worked before. See the [README](../README.md).
+
 This page says which parts of Open Carrier Data's files a consumer may rely on across commits of `main`, and how a change that breaks them is marked (rule decisions of 2026-10-18, round 20, and 2026-11-04, round 46). [releases.md](releases.md) describes the one channel.
 
 **The policy started with [`data-2026.10`](https://github.com/open-carrier-data/open-carrier-data/releases/tag/data-2026.10)**, published on 2026-10-19. Changes made before it stay history: no `schema_version` is bumped for them after the fact.

@@ -1,5 +1,7 @@
 # The one channel
 
+> **Closed on 2026-12-31.** The project has ended and nothing here is updated or supported. Do not ship this data. This page describes how it worked before. See the [README](../README.md).
+
 Open Carrier Data has one channel: `main` (rule round 46, 2026-11-04). Every publish lands there, several times a day. There are no monthly releases, no 72-hour age gate, no owner review of a draft, no `release.json` and no 28-day notice. A commit SHA is the pin: `main` blocks force pushes and deletion, also for admins, so a commit never changes or goes away.
 
 [`data-2026.10`](https://github.com/open-carrier-data/open-carrier-data/releases/tag/data-2026.10) was the first release and is the last ([below](#data-202610-the-last-release)). [changelog.md](changelog.md) lists format and meaning changes and bad data, and [compatibility.md](compatibility.md) says what a consumer may rely on.
@@ -61,7 +63,7 @@ A tier says what a file is for and what OCD keeps stable for it ([compatibility.
 
 | File | Tier | For |
 | --- | --- | --- |
-| `generated/android/apns-conf.xml` | supported for ROMs. Its format loads on a phone, and [the boot check](#the-s20-boot-check-of-apns-confxml) passed once, on one file, one SIM network and one phone. That pass says nothing about any later commit or any other network | ROMs, at build time |
+| `generated/android/apns-conf.xml` | not supported, do not ship (until 2026-11-17: supported for ROMs). Its format loads on a phone, and [the boot check](#the-s20-boot-check-of-apns-confxml) passed once, on one file, one SIM network and one phone. That pass says nothing about any later commit or any other network | ROMs, at build time |
 | `generated/android/lookup.json` | supported | apps and tools, bundled at build time |
 | `generated/android/metadata.json` | supported | apps and tools; a ROM's build log |
 | `generated/devices/carrier-variants.json` | supported as information; never an export | apps |

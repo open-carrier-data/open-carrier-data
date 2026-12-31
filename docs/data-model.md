@@ -1,5 +1,7 @@
 # Carrier profile data model
 
+> **Closed on 2026-12-31.** The project has ended and nothing here is updated or supported. Do not ship this data. This page describes how it worked before. See the [README](../README.md).
+
 This page lists every field of a carrier profile as `schemas/carrier-profile.schema.json` defines it, in schema order. It then lists the fields that the generated indexes add. Each section says which file the field lives in.
 
 A carrier profile is one file at `carriers/open/<mccmnc>.<12 hex>.json`, named after its `profile_id`. Its top-level fields are `schema_version`, `profile_id`, `display_name`, `match`, `capabilities`, `depends_on`, `for_you`, `android_carrier_config`, `addons`, and `android_apns`. The schema allows no other top-level field.
