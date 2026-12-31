@@ -1,5 +1,7 @@
 # Use the data in a ROM, an app, or a build
 
+> **Closed on 2026-12-31.** The project has ended and nothing here is updated or supported. Do not ship this data. This page describes how it worked before. See the [README](../README.md).
+
 This guide shows how to package the generated files, how to resolve profiles from code, how to check freshness, and how to validate a snapshot. Run every command from the repo root.
 
 ## Read this first

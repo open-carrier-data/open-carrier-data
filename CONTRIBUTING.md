@@ -1,5 +1,7 @@
 # Contribute to Open Carrier Data
 
+> **Closed on 2026-12-31.** The project has ended and nothing here is updated or supported. Do not ship this data. This page describes how it worked before. See the [README](README.md).
+
 This guide shows the four issue forms, the pull request path for tools and docs, and the checks to run before you submit. You do not need write access to the repo for any of them.
 
 ## Keep private data out

@@ -14,7 +14,11 @@ The Open Carrier Data contributors waive their own rights in the published data 
 
 ## Regulator lists
 
-`generated/operators/entities.json` publishes the code and holder of every row of Germany's Bundesnetzagentur list, read by hand as one listed page, with the source and its date. This is the one place where OCD publishes all the rows of a source's list. The CC0 waiver above covers OCD's own work, not the regulator's list. The file's `regulators` block records the list's terms as `license_expression` `NOASSERTION`, and whether those terms allow this is recorded as open.
+`generated/operators/entities.json` publishes the code and holder of every row of Germany's Bundesnetzagentur list, read by hand as one listed page, with the source and its date. The CC0 waiver above covers OCD's own work, not the regulator's list. The file's `regulators` block records the list's terms as `license_expression` `NOASSERTION`, and whether those terms allow this is recorded as open.
+
+## Google's carrier settings
+
+`generated/ocd-dataset/google-lane.json` is the other file that comes close to a source's full list. It holds 1,312 entries with 25,309 values from Google's Pixel carrier settings, in the source's rule order. Values that trip the privacy guard are left out. The CC0 waiver covers OCD's own work, not Google's. Whether Google's terms allow this is not settled here.
 
 ## The source terms on record
 

@@ -1,5 +1,7 @@
 # Ship OCD in a ROM
 
+> **Closed on 2026-12-31.** The project has ended and nothing here is updated or supported. Do not ship this data. This page describes how it worked before. See the [README](../README.md).
+
 This guide is for people who build Android ROMs. It says how a ROM ships Open Carrier Data (OCD) as its carrier data, what the build must check before it ships, where the device's own fixes go, what the app does on its own, what leaves a phone, and what you owe the people who use your ROM.
 
 Rule round 31 (2026-10-28) set these rules. Before it, only the owner's Galaxy S20 ran OCD's dataset. Now any ROM whose builder chooses OCD may ship it, once its build meets the ship minimum below. There is no further approval round: meeting the ship minimum is a build check, not a vote. Rule round 47 (2026-11-04) made the app the same on every phone, the S20 included: there is no owner build, no token and no exception. The app and OcdCarrierSettings side of round 47 ships in one ROM build, *being built*. Rule round 48 (2026-11-04) made the app invisible on a ROM and added one automatic send, after the person's own yes. Its relay is deployed, and sending stays closed until the question, the first-screen line and the privacy page are live in the same build ([What leaves a phone](#what-leaves-a-phone)).
@@ -174,7 +176,7 @@ Faster pulling ships in the same ROM build as SM7 everywhere, the real-call watc
 
 ## What leaves a phone
 
-> **Status on 2026-11-05.** The relay is deployed and sending is open: `relay_open` in `community/relay.json` is true. A phone sends only after its person said yes, and setting the flag to false stops it.
+> **Sending is closed since 2026-12-31.** `relay_open` is false, and the project has ended.
 
 Nothing leaves a phone by itself unless the person said yes. After that one yes, and only on a ROM install, the app sends one closed week report per SIM to OCD's relay, only on an unmetered network and never while roaming. It holds no identifier, no free text, no day or time and no phone numbers, call lengths or counts, though a result can show that calls happened that week, on mobile or Wi-Fi, whether they worked, and that one was outgoing, and the person can stop it at any time. A hand install never sends by itself. Any other result leaves only when the person taps and submits it under their own GitHub login. No result, sent or tapped, ever sets a value on any phone: a carrier value changes only through a source-backed change on `main`. The app's download from GitHub carries no identifier.
 
